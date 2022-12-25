@@ -93,6 +93,19 @@ CMD ["npm", "start"]
 
 ```
 
+#### Check the image and container
+`docker build --tag frontend ./frontend`<br/>
+`docker run -d --rm --name frondend-container --publish 3000:3000 frontend`<br/>
+http://localhost:3000/<br/>
+`docker stop frondend-container`<br/>
+`docker rmi frontend`<br/>
+
+`docker build --tag backend ./backend`<br/>
+`docker run -d --rm --name backend-container --publish 5000:5000 backend`<br/>
+http://localhost:5000/<br/>
+`docker stop backend-container`<br/>
+`docker rmi backend`<br/>
+
 
 
 
