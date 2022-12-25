@@ -21,23 +21,25 @@ npm start
 ```
 
 ## Create Nodejs "backend"
-`cd backend`
-`npm init -y`
-`npm install express`
-create file backend/app.js
+`cd backend`<br/>
+`npm init -y`<br/>
+`npm install express`<br/>
+create file backend/server.js
 ```js
 const express = require('express')
-const app = express()
+const server = express()
 const port = 3000
 
-app.get('/', (req, res) => {
+server.get('/', (req, res) => {
   res.send('Hello World!')
 })
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+appserver.listen(port, () => {
+  console.log(`Server is listening on port ${port}`)
 })
 ```
+Run Node Express server
+`node server.js`
 
 
 
