@@ -106,6 +106,11 @@ http://localhost:5000/<br/>
 `docker stop backend-container`<br/>
 `docker rmi backend`<br/>
 
+## Create Docker-compose
+
+
+const connectionString = 'mongodb://mongo:27017/mydbname
+
 
 
 
