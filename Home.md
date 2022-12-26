@@ -61,9 +61,9 @@ appserver.listen(port, () => {
 
 FROM node:alpine
 
-WORKDIR: /app
+WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY package*.json ./
 
 RUN npm install
 
@@ -79,9 +79,9 @@ CMD ["npm", "start"]
 ```dockerfile
 FROM node:alpine
 
-WORKDIR: /app
+WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY package*.json ./
 
 RUN npm install
 
@@ -90,6 +90,29 @@ COPY . ./
 EXPOSE 5000
 
 CMD ["npm", "start"]
+
+```
+
+### Create nginx/Dockerfile
+with multi-stage Docker builds
+```dockerfile
+# build environment
+FROM node AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . ./
+# RUN npm test - if you want to test before to build
+RUN npm run build
+
+# production environment
+FROM nginx:alpine AS prod
+WORKDIR /usr/share/nginx/html
+COPY --from=build /app/build .
+EXPOSE 80
+# run nginx with global directives and daemon off
+# ENTRYPOINT ["nginx", "-g", "daemon off;"]
+CMD ["nginx", "-g", "daemon off;"]
 
 ```
 
@@ -105,6 +128,16 @@ http://localhost:3000/<br/>
 http://localhost:5000/<br/>
 `docker stop backend-container`<br/>
 `docker rmi backend`<br/>
+
+## Create .dockerignore
+The .dockerignore should be created in the directories<br/>
+backend<br/>
+frontend<br/>
+nginx<br/>
+.dockerignore<br/>
+```
+/node_modules
+```
 
 ## Create Docker-compose
 ```yaml
