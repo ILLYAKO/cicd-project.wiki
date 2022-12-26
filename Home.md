@@ -107,6 +107,63 @@ http://localhost:5000/<br/>
 `docker rmi backend`<br/>
 
 ## Create Docker-compose
+```yaml
+version: '3'
+services:
+  frontend:
+    image: frontend
+    ports: 
+      - "3000:3000"
+    networks:
+      - mern-app
+
+  backend:
+    image: backend
+    ports:
+      - "5000:5000"
+    networks:
+      - mern-app
+    depends_on:
+      - mongo
+
+  nginx:
+    image: nginx
+    ports:
+      - "80:80"
+    networks:
+      - mern-app
+    depends_on:
+      - frontend
+
+  mongo:
+    image: mongo
+    ports: 
+      - "27017:27017"
+    networks:
+      - mern-app
+    volumes:
+      - mongo-data:/data/db
+
+networks:
+  mern-app:
+    driver: bridge 
+
+volumes:
+  mongo-data:
+    driver: local
+```
+
+### Run Docker-compose
+`docker-compose up`
+
+### Check running containers
+`docker-conpose ps`
+
+#### Check in browser
+http://localhost/       // nginx web server
+http://localhost:3000/  // frontend
+http://localhost:5000/  // backend
+
 
 
 const connectionString = 'mongodb://mongo:27017/mydbname
