@@ -56,6 +56,14 @@ appserver.listen(port, () => {
 
 ## Create Dockerfile 
 
+### Create .dockerignore
+The .dockerignore should be created in the directories **backend** **frontend** 
+
+.dockerignore<br/>
+```
+/node_modules
+```
+
 ### Create frontend/Dockerfile
 ```dockerfile
 
@@ -129,15 +137,11 @@ http://localhost:5000/<br/>
 `docker stop backend-container`<br/>
 `docker rmi backend`<br/>
 
-## Create .dockerignore
-The .dockerignore should be created in the directories<br/>
-backend<br/>
-frontend<br/>
-nginx<br/>
-.dockerignore<br/>
-```
-/node_modules
-```
+`docker build --tag nginx ./nginx`<br/>
+`docker run -d --rm --name nginx-container --publish 80:80 nginx`<br/>
+http://localhost:80/<br/>
+`docker stop nginx-container`<br/>
+`docker rmi nginx`<br/>
 
 ## Create Docker-compose
 ```yaml
