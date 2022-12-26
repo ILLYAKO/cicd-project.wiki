@@ -71,7 +71,7 @@ FROM node:alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
 
 RUN npm install
 
@@ -89,7 +89,7 @@ FROM node:alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
 
 RUN npm install
 
@@ -107,7 +107,7 @@ with multi-stage Docker builds
 # build environment
 FROM node AS build
 WORKDIR /app
-COPY package*.json ./
+COPY package.json ./
 RUN npm install
 COPY . ./
 # RUN npm test - if you want to test before to build
