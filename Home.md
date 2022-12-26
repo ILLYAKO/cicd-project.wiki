@@ -108,17 +108,23 @@ http://localhost:5000/<br/>
 
 ## Create Docker-compose
 ```yaml
-version: '3'
+version: "3"
 services:
   frontend:
-    image: frontend
-    ports: 
+    # image: frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
       - "3000:3000"
     networks:
       - mern-app
 
   backend:
-    image: backend
+    # image: backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     ports:
       - "5000:5000"
     networks:
@@ -137,7 +143,7 @@ services:
 
   mongo:
     image: mongo
-    ports: 
+    ports:
       - "27017:27017"
     networks:
       - mern-app
@@ -146,11 +152,12 @@ services:
 
 networks:
   mern-app:
-    driver: bridge 
+    driver: bridge
 
 volumes:
   mongo-data:
     driver: local
+
 ```
 
 ### Run Docker-compose
@@ -159,10 +166,13 @@ volumes:
 ### Check running containers
 `docker-conpose ps`
 
-#### Check in browser
+#### Check in the browser
 http://localhost/       // nginx web server
 http://localhost:3000/  // frontend
 http://localhost:5000/  // backend
+
+### Down Docker-compose
+`docker-compose down`
 
 
 
