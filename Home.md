@@ -101,7 +101,7 @@ CMD ["npm", "start"]
 
 ```
 
-### Create nginx/Dockerfile
+### Create nginx-web-server/Dockerfile
 with multi-stage Docker builds
 ```dockerfile
 # build environment
@@ -137,11 +137,11 @@ http://localhost:5000/<br/>
 `docker stop backend-container`<br/>
 `docker rmi backend`<br/>
 
-`docker build --tag nginx ./nginx`<br/>
-`docker run -d --rm --name nginx-container --publish 80:80 nginx`<br/>
+`docker build --tag nginx-web-server ./nginx-web-server`<br/>
+`docker run -d --rm --name nginx-container --publish 80:80 nginx-web-server`<br/>
 http://localhost:80/<br/>
 `docker stop nginx-container`<br/>
-`docker rmi nginx`<br/>
+`docker rmi nginx-web-server`<br/>
 
 ## Create Docker-compose
 ```yaml
@@ -169,7 +169,7 @@ services:
     depends_on:
       - mongo
 
-  nginx:
+  nginx-web-server:
     image: nginx
     ports:
       - "80:80"
