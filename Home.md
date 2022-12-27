@@ -205,7 +205,7 @@ volumes:
 `docker-compose up`
 
 ### Check running containers
-`docker-conpose ps`
+`docker-compose ps`
 
 #### Check in the browser
 http://localhost/       // nginx web server <br/>
