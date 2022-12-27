@@ -205,9 +205,9 @@ volumes:
 `docker-conpose ps`
 
 #### Check in the browser
-http://localhost/       // nginx web server
-http://localhost:3000/  // frontend
-http://localhost:5000/  // backend
+http://localhost/       // nginx web server <br/>
+http://localhost:3000/  // frontend <br/>
+http://localhost:5000/  // backend <br/>
 
 ### Down Docker-compose
 `docker-compose down`
