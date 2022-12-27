@@ -220,6 +220,8 @@ const connectionString = 'mongodb://mongo:27017/mydbname
 
 ***
 
+## Run Jenkins in the docker container with CLI
+`docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
 
 
 
