@@ -138,7 +138,7 @@ http://localhost:5000/<br/>
 `docker rmi backend`<br/>
 
 ~~docker build --tag nginx-web-server ./nginx-web-server~~<br/>
-`docker build --tag nginx-web-server -f nginx-web-server/Dockerfile .`
+`docker build --tag nginx-web-server -f nginx-web-server/Dockerfile .`<br/>
 `docker run -d --rm --name nginx-container --publish 80:80 nginx-web-server`<br/>
 http://localhost:80/<br/>
 `docker stop nginx-container`<br/>
