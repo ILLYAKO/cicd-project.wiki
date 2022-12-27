@@ -171,7 +171,10 @@ services:
       - mongo
 
   nginx-web-server:
-    image: nginx
+    # image: nginx
+    build:
+      context: ./
+      dockerfile: ./nginx-web-server/Dockerfile
     ports:
       - "80:80"
     networks:
