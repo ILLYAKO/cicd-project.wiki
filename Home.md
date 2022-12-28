@@ -220,7 +220,20 @@ const connectionString = 'mongodb://mongo:27017/mydbname
 
 ***
 
-## Run Jenkins in the docker container with CLI
+## Run Jenkins in the docker container with CLI 
+> Docker is required
+
+### First Time run
+`docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`<br/>
+#### Copy and use the password from the log to proceed to the installation.<br/>
+#### Install suggested plugins
+#### Create First Admin User - _admin_ & _admin_
+#### Jenkins URL: http://localhost:8080/
+
+
+
+
+### Next Time run
 `docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
 
 
