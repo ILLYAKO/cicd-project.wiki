@@ -258,6 +258,19 @@ pipeline {
 }
 
 ```
+#### Go to Jenkins Dashboard (http://localhost:8080/) and Add New Item
+##### Enter an item name is should be equal to the project name ("cicd-project") or other.
+##### Choose Multibranch Pipeline
+##### Click OK
+##### Pipeline configuration
+Display name: ci-cd project<br/>
+Description: The CI/CD project<br/>
+Branch Sources: Add source -> Git -> Project Repository: https://github.com/ILLYAKO/cicd-project.git<br/>
+               Behaviors: Discover branches<br/>
+Click Apply and Save<br/>
+Wait for process finish
+
+
 
 
 
