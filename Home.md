@@ -5,6 +5,8 @@ Welcome to the cicd-project wiki!
  - backend - nodejs
  - nginx - nginx web server
 
+## Init git repository
+
 ## Create react-app "frontend"
 ```
 npm uninstall -g create-react-app
@@ -229,12 +231,33 @@ const connectionString = 'mongodb://mongo:27017/mydbname
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
 #### Jenkins URL: http://localhost:8080/
-
-
-
-
 ### Next Time run
 `docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
+### Jenkinsfile
+#### Create Jenkinsfile in the project root directory
+```jenkinsfile
+pipeline {
+    agent any
+    stages {
+        stage("build") {
+            steps {
+                echo 'building the application...'
+            }
+        }
+        stage("test") {
+            steps {
+                echo 'testing the application...'
+            }
+        }
+        stage("deploy") {
+            steps {
+                echo 'deploying the application...'
+            }
+        }
+    }
+}
+
+```
 
 
 
