@@ -231,6 +231,9 @@ http://localhost:5000/  // backend <br/>
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
 #### Jenkins URL: http://localhost:8080/
+#### Add Docker Pipeline plugin<br/>
+Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
+Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
 ### Next Time run
 `docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
 ### Jenkinsfile
