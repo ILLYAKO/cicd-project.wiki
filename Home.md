@@ -270,6 +270,8 @@ Branch Sources: Add source -> Git -> Project Repository: https://github.com/ILLY
 Click Apply and Save<br/>
 Wait for process finish
 
+Docker Pipeline Plugins -> Download and restart
+
 
 
 
