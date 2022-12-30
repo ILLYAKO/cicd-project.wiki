@@ -226,7 +226,15 @@ http://localhost:5000/  // backend <br/>
 > Docker is required
 
 ### First Time run
-`docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`<br/>
+~~docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts~~<br/>
+```
+docker run --name my-jenkins --rm \
+-u 0 --privileged -p 8080:8080 -p 50000:50000 \
+-v /var/run/docker.sock:/var/run/docker.sock \
+-v $(which docker):/usr/bin/docker \
+-v jenkins_home:/var/jenkins_home \
+jenkins/jenkins:lts
+```
 #### Copy and use the password from the log to proceed to the installation.<br/>
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
@@ -235,7 +243,15 @@ http://localhost:5000/  // backend <br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
 ### Next Time run
-`docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts`
+~~docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts~~
+```
+docker run -d --name my-jenkins --rm \
+-u 0 --privileged -p 8080:8080 -p 50000:50000 \
+-v /var/run/docker.sock:/var/run/docker.sock \
+-v $(which docker):/usr/bin/docker \
+-v jenkins_home:/var/jenkins_home \
+jenkins/jenkins:lts
+```
 ### Jenkinsfile
 #### Create Jenkinsfile in the project root directory
 ```jenkinsfile
