@@ -268,7 +268,7 @@ Description: The CI/CD project<br/>
 Branch Sources: Add source -> Git -> Project Repository: https://github.com/ILLYAKO/cicd-project.git<br/>
                Behaviors: Discover branches<br/>
 Click Apply and Save<br/>
-Wait for process finish
+Wait for the process finish and reload the web page
 
 Docker Pipeline Plugins -> Download and restart
 
