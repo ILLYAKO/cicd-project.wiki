@@ -292,7 +292,89 @@ Wait for the process finish and reload the web page
 Docker Pipeline Plugins -> Download and restart
 
 
+***
 
 
 
+
+
+***
+
+
+-----<br/>
+----<br/>
+How to Run Jenkins on Docker<br/>
+https://youtu.be/QNZNfvrFBMo<br/>
+docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts<br/>
+---<br/>
+How to Setup Docker Containers As Build Agents for Jenkins<br/>
+https://youtu.be/ymI02j-hqpU<br/>
+1. Add plugins<br/>
+Manage Jenkins->Manage Plugins->Available->Search:"Docker Pipeline"->Download now and install after restart->Restart Jenkins<br/>
+
+Jenkinsfile-1<br/>
+```
+pipeline {
+  agent {
+    docker { image 'node:16-alpine' }
+  }
+  stages {
+    stage('Test') {
+      steps {
+        sh 'node --version'
+      }
+    }
+  }
+}
+```
+
+Jenkinsfile-2
+```
+pipeline {
+  agent none
+  stages {
+    stage('Back-end') {
+      agent {
+        docker { image 'maven:3.8.1-adoptopenjdk-11' }
+      }
+      steps {
+        sh 'mvn --version'
+      }
+    }
+    stage('Front-end') {
+      agent {
+        docker { image 'node:16-alpine' }
+      }
+      steps {
+        sh 'node --version'
+      }
+    }
+  }
+}
+```
+
+Jenkinsfile-3
+```
+pipeline {
+  agent { dockerfile true }
+  stages {
+    stage('Test') {
+      steps {
+        sh '''
+          node --version
+          git --version
+          curl --version
+        '''
+      }
+    }
+  }
+}
+```
+
+Dockerfile
+```
+FROM node:16-alpine
+
+RUN apk add -U git curl
+```
 
