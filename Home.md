@@ -284,6 +284,22 @@ Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
 
 ## Node
+
+
+### Add node<br/>
+Dashboard->Mange Jenkins->Manage Nodes and Clouds-> + New Node-> Add Node name(agent1) and chose Permanent Agent-> Create<br/>
+Name: agent1<br/>
+Description: the dockerized agent<br/>
+Number of executions: 1(or more)<br/>
+Remote root directory: /var/jenkins<br/>
+Labels: Linux agent1<br/>
+Usage: Use this node as much as possible<br/>
+Launch method: Launch agent by connecting it to the controller<br/>
+...<br/>
+Save<br/>
+#### Built-in Node. Reduce Number of executors to 0
+
+#### Agent container
 > Save in local machine (Ubuntu on WSL2)
 * Create jenkins-agent.Dockerfile with the following content:
 ```
@@ -298,19 +314,13 @@ RUN  apk update && apk upgrade \
 `docker run --rm --net jenkins --name jenkins-agent1 -it myjenkins-agent /bin/sh`
 * Access to container through a terminal
 `docker exec -it jenkins-agent1 sh`
+*Run script in the agent terminal
+```
+curl http://172.18.0.2:8080/jnlpJars/agent.jar -o agent.jar
 
-### Add node<br/>
-Dashboard->Mange Jenkins->Manage Nodes and Clouds-> + New Node-> Add Node name(agent1) and chose Permanent Agent-> Create<br/>
-Name: agent1<br/>
-Description: the dockerized agent<br/>
-Number of executions: 1(or more)<br/>
-Remote root directory: /var/jenkins<br/>
-Labels: Linux agent1<br/>
-Usage: Use this node as much as possible<br/>
-Launch method: Launch agent by connecting it to the controller<br/>
-...<br/>
-Save<br/>
-### Built-in Node. Reduce Number of executors to 0
+java -jar agent.jar -jnlpUrl http://172.18.0.2:8080/manage/computer/agent1/jenkins-agent.jnlp -secret 5c397e4547b0bb32194d674bf39138d07f6d363246d4903cbf249b8896104c75 -workDir "/var/jenkins"
+```
+* Chose project and schedule build
 
 
 ### Jenkinsfile
