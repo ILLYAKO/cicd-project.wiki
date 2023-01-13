@@ -222,19 +222,46 @@ http://localhost:5000/  // backend <br/>
 
 ***
 
+
 ## Run Jenkins in the docker container with CLI 
+> `https://www.jenkins.io/doc/book/installing/docker/`<br/>
 > Docker is required
 
-### First Time run
-~~docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts~~<br/>
+### Customise the official Jenkins Docker image
+> Save in local machine (Ubuntu on WSL2)
+* Create Dockerfile with the following content:
 ```
-docker run --name my-jenkins --rm \
--u 0 --privileged -p 8080:8080 -p 50000:50000 \
--v /var/run/docker.sock:/var/run/docker.sock \
--v $(which docker):/usr/bin/docker \
--v jenkins_home:/var/jenkins_home \
-jenkins/jenkins:lts
+FROM jenkins/jenkins:lts
+USER root
+RUN apt-get update && apt-get install -y lsb-release
+RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
+  https://download.docker.com/linux/debian/gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) \
+  signed-by=/usr/share/keyrings/docker-archive-keyring.asc] \
+  https://download.docker.com/linux/debian \
+  $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list
+RUN apt-get update && apt-get install -y docker-ce-cli
+RUN apt-get update && apt-get install -y jq
+RUN curl -SL https://github.com/docker/compose/releases/download/v2.14.2/docker-compose-linux-x86_64 \
+  -o /usr/bin/docker-compose && chmod 777 /usr/bin/docker-compose
+USER jenkins
+RUN jenkins-plugin-cli --plugins "blueocean:1.26.0 docker-workflow:563.vd5d2e5c4007f"
 ```
+* Build a new docker image
+`docker build -t myjenkins-blueocean .`
+* Run myjenkins-blueocean container
+```
+docker run --name jenkins-blueocean --restart=on-failure --detach \
+  --network jenkins --env DOCKER_HOST=tcp://docker:2376 \
+  --env DOCKER_CERT_PATH=/certs/client --env DOCKER_TLS_VERIFY=1 \
+  --publish 8080:8080 --publish 50000:50000 \
+  --volume jenkins-data:/var/jenkins_home \
+  --volume jenkins-docker-certs:/certs/client:ro \
+  myjenkins-blueocean
+```
+`docker exec -it jenkins-blueocean bash` or `docker exec -it jenkins-agent1 sh`<br/>
+`docker logs <docker-container-name>`<br/>
+
 #### Copy and use the password from the log to proceed to the installation.<br/>
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
@@ -256,6 +283,22 @@ jenkins/jenkins:lts
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
 
+## Node
+> Save in local machine (Ubuntu on WSL2)
+* Create jenkins-agent.Dockerfile with the following content:
+```
+FROM alpine:latest
+RUN  apk update && apk upgrade \
+    && apk add --update openjdk11 tzdata curl unzip bash git \
+    && rm -rf /var/cache/apk/*
+```
+* Build a new docker image
+`docker build -t myjenkins-agent -f  jenkins-agent.Dockerfile .`
+* Run Agent container
+`docker run --rm --net jenkins --name jenkins-agent1 -it myjenkins-agent /bin/sh`
+* Access to container through a terminal
+`docker exec -it jenkins-agent1 sh'
+
 ### Add node<br/>
 Dashboard->Mange Jenkins->Manage Nodes and Clouds-> + New Node-> Add Node name(agent1) and chose Permanent Agent-> Create<br/>
 Name: agent1<br/>
@@ -268,16 +311,8 @@ Launch method: Launch agent by connecting it to the controller<br/>
 ...<br/>
 Save<br/>
 ### Built-in Node. Reduce Number of executors to 0
-### Next Time run
-~~docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts~~
-```
-docker run -d --name my-jenkins --rm \
--u 0 --privileged -p 8080:8080 -p 50000:50000 \
--v /var/run/docker.sock:/var/run/docker.sock \
--v $(which docker):/usr/bin/docker \
--v jenkins_home:/var/jenkins_home \
-jenkins/jenkins:lts
-```
+
+
 ### Jenkinsfile
 #### Create Jenkinsfile in the project root directory
 ```jenkinsfile
