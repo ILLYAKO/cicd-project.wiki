@@ -238,7 +238,24 @@ jenkins/jenkins:lts
 #### Copy and use the password from the log to proceed to the installation.<br/>
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
-#### Jenkins URL: http://localhost:8080/
+#### Jenkins URL: ~~http://localhost:8080/~~<Jenkins controller IP>
+##### List of docker network
+`docker network ls`  Our docker container is in "jenkins" network.
+##### Search for the container IP of the Jenkins controller in the "jenkins" network`
+`docker network inspect jenkins`
+```
+...
+"Containers: {
+          ...
+         "Name": "jenkins-blueocean",
+          ...
+         "IPv4Address": "172.18.0.2/16" <------
+...
+```
+
+
+
+
 #### Add Docker Pipeline plugin<br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
