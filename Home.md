@@ -238,7 +238,7 @@ jenkins/jenkins:lts
 #### Copy and use the password from the log to proceed to the installation.<br/>
 #### Install suggested plugins
 #### Create First Admin User - _admin_ & _admin_
-#### Jenkins URL: ~~http://localhost:8080/~~<Jenkins controller IP>
+#### Jenkins URL: ~~http://localhost:8080/~~ http://Jenkins_Controler_container_IP_in_docker_network:8080/
 ##### List of docker network
 `docker network ls`  Our docker container is in "jenkins" network.
 ##### Search for the container IP of the Jenkins controller in the "jenkins" network`
@@ -252,13 +252,22 @@ jenkins/jenkins:lts
          "IPv4Address": "172.18.0.2/16" <------
 ...
 ```
-
-
-
-
 #### Add Docker Pipeline plugin<br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
+
+### Add node<br/>
+Dashboard->Mange Jenkins->Manage Nodes and Clouds-> + New Node-> Add Node name(agent1) and chose Permanent Agent-> Create<br/>
+Name: agent1<br/>
+Description: the dockerized agent<br/>
+Number of executions: 1(or more)<br/>
+Remote root directory: /var/jenkins<br/>
+Labels: Linux agent1<br/>
+Usage: Use this node as much as possible<br/>
+Launch method: Launch agent by connecting it to the controller<br/>
+...<br/>
+Save<br/>
+### Built-in Node. Reduce Number of executors to 0
 ### Next Time run
 ~~docker run --rm --name jenkins -p 8080:8080 -p 50000:50000 -d -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts~~
 ```
@@ -304,11 +313,7 @@ Description: The CI/CD project<br/>
 Branch Sources: Add source -> Git -> Project Repository: https://github.com/ILLYAKO/cicd-project.git<br/>
                Behaviors: Discover branches<br/>
 Click Apply and Save<br/>
-Wait for the process finish and reload the web page
-
-Docker Pipeline Plugins -> Download and restart
-
-
+Wait for the process to finish and reload the web page
 ***
 
 
