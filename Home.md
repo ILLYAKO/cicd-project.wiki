@@ -297,7 +297,7 @@ RUN  apk update && apk upgrade \
 * Run Agent container
 `docker run --rm --net jenkins --name jenkins-agent1 -it myjenkins-agent /bin/sh`
 * Access to container through a terminal
-`docker exec -it jenkins-agent1 sh'
+`docker exec -it jenkins-agent1 sh`
 
 ### Add node<br/>
 Dashboard->Mange Jenkins->Manage Nodes and Clouds-> + New Node-> Add Node name(agent1) and chose Permanent Agent-> Create<br/>
