@@ -283,6 +283,17 @@ docker run --name jenkins-blueocean --restart=on-failure --detach \
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
 
+### Create dockerHub credentials<br>
+Dashboard->Mabage Jenkins->Credentials->System->Global credentials
+Score: Global
+Username: (Check box Treat username as secret)
+Password:
+ID:
+Description:
+Save
+
+
+
 ## Node
 
 
