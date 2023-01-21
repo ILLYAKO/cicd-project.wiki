@@ -382,6 +382,15 @@ Branch Sources: Add source -> Git -> Project Repository: https://github.com/ILLY
                Behaviors: Discover branches<br/>
 Click Apply and Save<br/>
 Wait for the process to finish and reload the web page
+
+## Kubernetes
+Install and run Kubernetes
+OR
+Run in Docker Desktop 
+Docker Desktop-> Setting->Kubernetes->Enable Kubernetes->Apply&Restart
+
+
+
 ***
 
 
