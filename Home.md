@@ -333,7 +333,7 @@ docker run --rm --net jenkins \
 --name jenkins-agent1 -it myjenkins-agent /bin/sh
 ```
 * Access to the container through a terminal
-`docker exec -it jenkins-agent1 sh` OR `docker exec -it jenkins-agent1 bash`
+`docker exec -it jenkins-agent1 sh` OR `docker exec -it jenkins-agent1 bash`<br/>
 *Run script in the agent terminal from Jenkins Master node("Built-in node")
 ```
 curl http://172.18.0.2:8080/jnlpJars/agent.jar -o agent.jar
