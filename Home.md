@@ -282,9 +282,9 @@ docker run --name jenkins-blueocean --restart=on-failure --detach \
 #### Add Docker Pipeline plugin<br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for Docker Pipeline, pin the check box, and click Install without restart and Restart.
-#### Add Kubernetes Continuous Deploy plugin<br/>
+#### Add ~~Kubernetes Continuous Deploy~~ plugin<br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
-Search for Kubernetes Continuous Deploy, pin the check box, and click Install without restart and Restart.(Use older version of plugin)
+Search for ~~Kubernetes Continuous Deploy~~, pin the check box, and click Install without restart and Restart.(Use older version of plugin)
 
 ### Create dockerHub credentials<br>
 Dashboard->Mabage Jenkins->Credentials->System->Global credentials
