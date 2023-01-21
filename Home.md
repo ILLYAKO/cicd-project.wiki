@@ -314,18 +314,27 @@ Save<br/>
 > Save in local machine (Ubuntu on WSL2)
 * Create jenkins-agent.Dockerfile with the following content:
 ```
-FROM alpine:latest
+FROM docker:latest
 RUN  apk update && apk upgrade \
     && apk add --update openjdk11 tzdata curl unzip bash git \
     && rm -rf /var/cache/apk/*
+RUN apk add --update nodejs npm \
+    && rm -rf /var/cache/apk/*
+EXPOSE 3000
 ```
 * Build a new docker image
-`docker build -t myjenkins-agent -f  jenkins-agent.Dockerfile .`
+`docker build -t myjenkins-agent -f jenkins-agent.Dockerfile .`
 * Run Agent container
-`docker run --rm --net jenkins --name jenkins-agent1 -it myjenkins-agent /bin/sh`
-* Access to container through a terminal
-`docker exec -it jenkins-agent1 sh`
-*Run script in the agent terminal
+~~docker run --rm --net jenkins --name jenkins-agent1 -it myjenkins-agent /bin/sh~~
+```
+docker run --rm --net jenkins \
+--publish 3000:3000 --publish 2376:2376 \
+--volume /var/run/docker.sock:/var/run/docker.sock \
+--name jenkins-agent1 -it myjenkins-agent /bin/sh
+```
+* Access to the container through a terminal
+`docker exec -it jenkins-agent1 sh` OR `docker exec -it jenkins-agent1 bash`
+*Run script in the agent terminal from Jenkins Master node("Built-in node")
 ```
 curl http://172.18.0.2:8080/jnlpJars/agent.jar -o agent.jar
 
