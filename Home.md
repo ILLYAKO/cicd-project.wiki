@@ -285,6 +285,25 @@ Search for Docker Pipeline, pin the check box, and click Install without restart
 #### Add ~~Kubernetes Continuous Deploy~~ plugin<br/>
 Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
 Search for ~~Kubernetes Continuous Deploy~~, pin the check box, and click Install without restart and Restart.(Use older version of plugin)
+#### Add SSH Agent plugin<br/>
+Dashboard->Manage Jenkins->Manage Plugins->Anailabe plugins<br/>
+Search for SSH Agent, pin the check box, and click Install without restart and Restart.
+
+
+Dashboard->ci-cd project->Configuration
+
+Pipeline Syntax
+sshAgent: SSH Agent
++Add-> Jenkins
+Kind: SSH Username with the private key
+ID: k8s
+Description: Kubernetes_cluster
+Username: illya
+Private Key -> Enter directly
+
+
+
+
 
 ### Create dockerHub credentials<br>
 Dashboard->Mabage Jenkins->Credentials->System->Global credentials
@@ -384,9 +403,9 @@ Click Apply and Save<br/>
 Wait for the process to finish and reload the web page
 
 ## Kubernetes
-Install and run Kubernetes
-OR
-Run in Docker Desktop 
+Install and run Kubernetes<br/>
+OR<br/>
+Run in Docker Desktop<br/>
 Docker Desktop-> Setting->Kubernetes->Enable Kubernetes->Apply&Restart
 
 
